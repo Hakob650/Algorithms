@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1050" viewBox="0 0 1400 1050">
+  <defs>
+    <style>
+      text{font-family:Arial,sans-serif;fill:#183153}.title{font-size:32px;font-weight:bold}.h{font-size:20px;font-weight:bold}.b{font-size:16px}.s{font-size:13px;fill:#526578}.panel{fill:white;stroke:#9eacc2;stroke-width:2}.head{fill:#315a96}.box{fill:#edf3fb;stroke:#7891b7;stroke-width:1.5}.decision{fill:#fff3d6;stroke:#c89532;stroke-width:1.5}.danger{fill:#fdecef;stroke:#cf6678;stroke-width:1.5}.ok{fill:#eaf7ef;stroke:#65a879;stroke-width:1.5}.arrow{stroke:#526578;stroke-width:2;fill:none;marker-end:url(#a)}
+    </style>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#526578"/></marker>
+  </defs>
+  <rect width="1400" height="1050" fill="#f5f7fb"/>
+  <text x="700" y="48" text-anchor="middle" class="title">Circular Singly Linked List — Actual Method Flow</text>
+  <text x="700" y="78" text-anchor="middle" class="s">The tail's ptr points to head; traversals stop when current == starting node</text>
+
+  <rect x="40" y="110" width="1320" height="210" rx="12" class="panel"/><rect x="40" y="110" width="1320" height="45" rx="12" class="head"/>
+  <text x="700" y="140" text-anchor="middle" class="h" fill="white">Circular invariant</text>
+  <rect x="100" y="180" width="150" height="70" rx="8" fill="#315a96"/><text x="175" y="210" text-anchor="middle" class="b" fill="white">head [10]</text><text x="175" y="234" text-anchor="middle" class="s" fill="white">start</text>
+  <path d="M250 215 L420 215" class="arrow"/><rect x="420" y="180" width="150" height="70" rx="8" class="box"/><text x="495" y="221" text-anchor="middle" class="b">[20]</text>
+  <path d="M570 215 L740 215" class="arrow"/><rect x="740" y="180" width="150" height="70" rx="8" class="box"/><text x="815" y="221" text-anchor="middle" class="b">[30]</text>
+  <path d="M890 215 C1050 215 1080 215 1080 215 C1080 290 175 290 175 250" class="arrow"/>
+  <text x="1080" y="215" class="b">tail→ptr=head</text>
+
+  <rect x="40" y="340" width="640" height="280" rx="12" class="panel"/><rect x="40" y="340" width="640" height="45" rx="12" class="head"/>
+  <text x="360" y="370" text-anchor="middle" class="h" fill="white">addElement(node, value)</text>
+  <rect x="70" y="405" width="170" height="55" rx="8" class="box"/><text x="155" y="428" text-anchor="middle" class="b">Allocate temp</text><text x="155" y="448" text-anchor="middle" class="s">field=value, ptr=null</text>
+  <path d="M240 432 L280 432" class="arrow"/><rect x="280" y="405" width="170" height="55" rx="8" class="decision"/><text x="365" y="428" text-anchor="middle" class="b">Empty list?</text><text x="365" y="448" text-anchor="middle" class="s">head=temp; temp→ptr=temp</text>
+  <path d="M365 460 L365 495" class="arrow"/><rect x="280" y="495" width="170" height="55" rx="8" class="ok"/><text x="365" y="518" text-anchor="middle" class="b">Not empty</text><text x="365" y="538" text-anchor="middle" class="s">node null: use head</text>
+  <rect x="470" y="405" width="180" height="145" rx="8" class="ok"/><text x="560" y="430" text-anchor="middle" class="b">Insert after node</text><text x="560" y="460" text-anchor="middle" class="b">temp→ptr=node→ptr</text><text x="560" y="490" text-anchor="middle" class="b">node→ptr=temp</text><text x="560" y="525" text-anchor="middle" class="s">return temp</text>
+
+  <rect x="700" y="340" width="660" height="280" rx="12" class="panel"/><rect x="700" y="340" width="660" height="45" rx="12" class="head"/>
+  <text x="1030" y="370" text-anchor="middle" class="h" fill="white">deleteNode / deleteHead</text>
+  <rect x="730" y="405" width="290" height="55" rx="8" class="decision"/><text x="875" y="428" text-anchor="middle" class="b">Verify node belongs to circle</text><text x="875" y="448" text-anchor="middle" class="s">Otherwise return head</text>
+  <rect x="1040" y="405" width="290" height="55" rx="8" class="danger"/><text x="1185" y="428" text-anchor="middle" class="b">One node: delete; head=nullptr</text>
+  <rect x="730" y="480" width="600" height="55" rx="8" class="ok"/><text x="1030" y="503" text-anchor="middle" class="b">Find predecessor around circle</text><text x="1030" y="523" text-anchor="middle" class="s">previous→ptr=node→ptr; delete node; update head if needed</text>
+  <rect x="730" y="555" width="600" height="45" rx="8" class="box"/><text x="1030" y="582" text-anchor="middle" class="b">deleteHead: find tail, advance head, tail→ptr=head, delete old head</text>
+
+  <rect x="40" y="640" width="1320" height="380" rx="12" class="panel"/><rect x="40" y="640" width="1320" height="45" rx="12" class="head"/>
+  <text x="700" y="670" text-anchor="middle" class="h" fill="white">print / swap / lifecycle</text>
+  <rect x="70" y="705" width="280" height="90" rx="8" class="box"/><text x="210" y="730" text-anchor="middle" class="b">print</text><text x="210" y="760" text-anchor="middle" class="b">temp=head; do/while</text><text x="210" y="783" text-anchor="middle" class="s">stop after temp returns to head</text>
+  <rect x="370" y="705" width="370" height="90" rx="8" class="decision"/><text x="555" y="730" text-anchor="middle" class="b">swap guards</text><text x="555" y="760" text-anchor="middle" class="b">null, same, or foreign nodes</text><text x="555" y="783" text-anchor="middle" class="s">then locate predecessors after membership check</text>
+  <rect x="760" y="705" width="570" height="90" rx="8" class="ok"/><text x="1045" y="730" text-anchor="middle" class="b">swap relinks pointers</text><text x="1045" y="760" text-anchor="middle" class="b">adjacent and non-adjacent branches</text><text x="1045" y="783" text-anchor="middle" class="s">update head if node1 or node2 was head</text>
+  <rect x="70" y="820" width="1260" height="70" rx="8" class="danger"/><text x="700" y="846" text-anchor="middle" class="b">Destructor repeatedly calls deleteHead() until head == nullptr</text><text x="700" y="872" text-anchor="middle" class="s">No explicit tail unlinking remains; deleteHead breaks and deletes the old head safely</text>
+  <rect x="70" y="910" width="1260" height="70" rx="8" class="ok"/><text x="700" y="936" text-anchor="middle" class="b">Example: 10 → 20 → 30 → back to 10</text><text x="700" y="964" text-anchor="middle" class="b">swap(20,30): 10 → 30 → 20 → back to 10</text>
+</svg>

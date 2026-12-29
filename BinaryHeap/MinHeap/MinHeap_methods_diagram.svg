@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1050" viewBox="0 0 1400 1050">
+  <defs>
+    <style>
+      text{font-family:Arial,sans-serif;fill:#183153}
+      .title{font-size:32px;font-weight:bold}
+      .heading{font-size:20px;font-weight:bold}
+      .body{font-size:16px}
+      .small{font-size:13px;fill:#526578}
+      .panel{fill:#ffffff;stroke:#9eacc2;stroke-width:2}
+      .header{fill:#315a96}
+      .cell{fill:#edf3fb;stroke:#7891b7;stroke-width:1.5}
+      .decision{fill:#fff3d6;stroke:#c89532;stroke-width:1.5}
+      .ok{fill:#eaf7ef;stroke:#65a879;stroke-width:1.5}
+      .danger{fill:#fdecef;stroke:#cf6678;stroke-width:1.5}
+      .arrow{stroke:#526578;stroke-width:2;fill:none;marker-end:url(#arrow)}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#526578"/>
+    </marker>
+  </defs>
+
+  <rect width="1400" height="1050" fill="#f5f7fb"/>
+  <text x="700" y="48" text-anchor="middle" class="title">Min Heap — Methods and Structure</text>
+  <text x="700" y="78" text-anchor="middle" class="small">array index 0 is the root; parent/child indexes define the complete binary tree</text>
+
+  <rect x="40" y="110" width="1320" height="230" rx="12" class="panel"/>
+  <rect x="40" y="110" width="1320" height="45" rx="12" class="header"/>
+  <text x="700" y="140" text-anchor="middle" class="heading" fill="white">Array to original heap structure</text>
+
+  <rect x="620" y="170" width="160" height="55" rx="8" class="ok"/>
+  <text x="700" y="205" text-anchor="middle" class="heading">2</text>
+  <path d="M650 225 L520 285" class="arrow"/>
+  <path d="M750 225 L880 285" class="arrow"/>
+  <rect x="440" y="270" width="160" height="55" rx="8" class="cell"/>
+  <text x="520" y="305" text-anchor="middle" class="heading">3</text>
+  <rect x="800" y="270" width="160" height="55" rx="8" class="cell"/>
+  <text x="880" y="305" text-anchor="middle" class="heading">4</text>
+  <path d="M470 325 L410 285" class="arrow"/>
+  <path d="M570 325 L630 285" class="arrow"/>
+  <path d="M830 325 L770 285" class="arrow"/>
+  <rect x="330" y="270" width="160" height="55" rx="8" class="cell"/>
+  <text x="410" y="305" text-anchor="middle" class="heading">5</text>
+  <rect x="550" y="270" width="160" height="55" rx="8" class="cell"/>
+  <text x="630" y="305" text-anchor="middle" class="heading">10</text>
+  <rect x="690" y="270" width="160" height="55" rx="8" class="cell"/>
+  <text x="770" y="305" text-anchor="middle" class="heading">15</text>
+  <text x="40" y="360" class="small">Vector: [2, 3, 4, 5, 10, 15]</text>
+
+  <rect x="40" y="380" width="640" height="300" rx="12" class="panel"/>
+  <rect x="40" y="380" width="640" height="45" rx="12" class="header"/>
+  <text x="360" y="410" text-anchor="middle" class="heading" fill="white">build / heapify / insert</text>
+
+  <rect x="70" y="445" width="170" height="55" rx="8" class="ok"/>
+  <text x="155" y="467" text-anchor="middle" class="body">buildHeap(arr)</text>
+  <text x="155" y="487" text-anchor="middle" class="small">copy arr; size=capacity</text>
+  <path d="M240 472 L280 472" class="arrow"/>
+  <rect x="280" y="445" width="180" height="55" rx="8" class="decision"/>
+  <text x="370" y="467" text-anchor="middle" class="body">Internal nodes</text>
+  <text x="370" y="487" text-anchor="middle" class="small">i=(size-1)/2 down to 0</text>
+  <path d="M460 472 L500 472" class="arrow"/>
+  <rect x="500" y="445" width="150" height="55" rx="8" class="ok"/>
+  <text x="575" y="467" text-anchor="middle" class="body">heapify(i)</text>
+  <text x="575" y="487" text-anchor="middle" class="small">swap smaller child</text>
+
+  <rect x="70" y="530" width="580" height="120" rx="8" class="cell"/>
+  <text x="360" y="555" text-anchor="middle" class="body">insert(value): append at index size</text>
+  <text x="360" y="585" text-anchor="middle" class="body">while parent is greater: swap upward</text>
+  <text x="360" y="615" text-anchor="middle" class="small">If size == capacity, capacity doubles and array resizes</text>
+
+  <rect x="700" y="380" width="660" height="300" rx="12" class="panel"/>
+  <rect x="700" y="380" width="660" height="45" rx="12" class="header"/>
+  <text x="1030" y="410" text-anchor="middle" class="heading" fill="white">peek / extractMin / deleteKey</text>
+
+  <rect x="730" y="445" width="180" height="55" rx="8" class="ok"/>
+  <text x="820" y="467" text-anchor="middle" class="body">peek()</text>
+  <text x="820" y="487" text-anchor="middle" class="small">return array[0]</text>
+  <rect x="930" y="445" width="180" height="55" rx="8" class="decision"/>
+  <text x="1020" y="467" text-anchor="middle" class="body">extractMin()</text>
+  <text x="1020" y="487" text-anchor="middle" class="small">root = array[0]</text>
+  <rect x="1130" y="445" width="200" height="55" rx="8" class="ok"/>
+  <text x="1230" y="467" text-anchor="middle" class="body">deleteKey(key)</text>
+  <text x="1230" y="487" text-anchor="middle" class="small">find; replace; heapify</text>
+
+  <rect x="730" y="530" width="600" height="120" rx="8" class="danger"/>
+  <text x="1030" y="555" text-anchor="middle" class="body">extractMin: last element replaces root, size--, heapify(0)</text>
+  <text x="1030" y="585" text-anchor="middle" class="body">deleteKey: replace deleted index, size--, heapify(index)</text>
+  <text x="1030" y="615" text-anchor="middle" class="small">Empty peek/extract return -1; missing key prints not found</text>
+
+  <rect x="40" y="700" width="1320" height="300" rx="12" class="panel"/>
+  <rect x="40" y="700" width="1320" height="45" rx="12" class="header"/>
+  <text x="700" y="730" text-anchor="middle" class="heading" fill="white">Print methods and main menu</text>
+
+  <rect x="70" y="765" width="370" height="190" rx="8" class="cell"/>
+  <text x="255" y="790" text-anchor="middle" class="heading">print()</text>
+  <text x="255" y="825" text-anchor="middle" class="body">Flat vector output</text>
+  <text x="255" y="855" text-anchor="middle" class="body">array[0] to array[size-1]</text>
+  <text x="255" y="885" text-anchor="middle" class="small">No tree-level grouping</text>
+
+  <rect x="515" y="765" width="370" height="190" rx="8" class="ok"/>
+  <text x="700" y="790" text-anchor="middle" class="heading">printHeap()</text>
+  <text x="700" y="825" text-anchor="middle" class="body">Level 0: root</text>
+  <text x="700" y="855" text-anchor="middle" class="body">Level 1: 2 nodes</text>
+  <text x="700" y="885" text-anchor="middle" class="body">Level 2: 4 nodes</text>
+  <text x="700" y="915" text-anchor="middle" class="small">Empty: "Min Heap: empty"</text>
+
+  <rect x="960" y="765" width="370" height="190" rx="8" class="decision"/>
+  <text x="1145" y="790" text-anchor="middle" class="heading">main menu</text>
+  <text x="1145" y="825" text-anchor="middle" class="body">capacity → create heap</text>
+  <text x="1145" y="855" text-anchor="middle" class="body">build / insert / peek / extract</text>
+  <text x="1145" y="885" text-anchor="middle" class="body">delete / flat print / structure print</text>
+  <text x="1145" y="915" text-anchor="middle" class="small">0 exits the program</text>
+</svg>

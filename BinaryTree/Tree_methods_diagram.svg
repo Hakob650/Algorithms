@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1050" viewBox="0 0 1400 1050">
+  <defs>
+    <style>
+      text{font-family:Arial,sans-serif;fill:#183153}
+      .title{font-size:32px;font-weight:bold}
+      .heading{font-size:20px;font-weight:bold}
+      .body{font-size:16px}
+      .small{font-size:13px;fill:#526578}
+      .panel{fill:#ffffff;stroke:#9eacc2;stroke-width:2}
+      .header{fill:#315a96}
+      .cell{fill:#edf3fb;stroke:#7891b7;stroke-width:1.5}
+      .decision{fill:#fff3d6;stroke:#c89532;stroke-width:1.5}
+      .ok{fill:#eaf7ef;stroke:#65a879;stroke-width:1.5}
+      .danger{fill:#fdecef;stroke:#cf6678;stroke-width:1.5}
+      .arrow{stroke:#526578;stroke-width:2;fill:none;marker-end:url(#arrow)}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#526578"/>
+    </marker>
+  </defs>
+
+  <rect width="1400" height="1050" fill="#f5f7fb"/>
+  <text x="700" y="48" text-anchor="middle" class="title">Binary Search Tree — Methods and Flow</text>
+  <text x="700" y="78" text-anchor="middle" class="small">left subtree values are smaller; right subtree values are larger</text>
+
+  <rect x="40" y="110" width="1320" height="230" rx="12" class="panel"/>
+  <rect x="40" y="110" width="1320" height="45" rx="12" class="header"/>
+  <text x="700" y="140" text-anchor="middle" class="heading" fill="white">Tree structure</text>
+
+  <rect x="620" y="170" width="160" height="55" rx="8" class="ok"/>
+  <text x="700" y="205" text-anchor="middle" class="heading">50</text>
+  <path d="M650 225 L520 285" class="arrow"/>
+  <path d="M750 225 L880 285" class="arrow"/>
+  <rect x="440" y="270" width="160" height="55" rx="8" class="cell"/>
+  <text x="520" y="305" text-anchor="middle" class="heading">30</text>
+  <rect x="800" y="270" width="160" height="55" rx="8" class="cell"/>
+  <text x="880" y="305" text-anchor="middle" class="heading">70</text>
+  <text x="40" y="360" class="small">Inorder print: 30 50 70</text>
+
+  <rect x="40" y="380" width="640" height="300" rx="12" class="panel"/>
+  <rect x="40" y="380" width="640" height="45" rx="12" class="header"/>
+  <text x="360" y="410" text-anchor="middle" class="heading" fill="white">insert(key) / find(key)</text>
+
+  <rect x="70" y="445" width="180" height="55" rx="8" class="decision"/>
+  <text x="160" y="467" text-anchor="middle" class="body">m_root == null?</text>
+  <text x="160" y="487" text-anchor="middle" class="small">Create root; m_size++</text>
+  <path d="M250 472 L290 472" class="arrow"/>
+  <rect x="290" y="445" width="180" height="55" rx="8" class="decision"/>
+  <text x="380" y="467" text-anchor="middle" class="body">key &lt; current?</text>
+  <text x="380" y="487" text-anchor="middle" class="small">Move left</text>
+  <path d="M470 472 L510 472" class="arrow"/>
+  <rect x="510" y="445" width="140" height="55" rx="8" class="decision"/>
+  <text x="580" y="467" text-anchor="middle" class="body">key &gt; current?</text>
+  <text x="580" y="487" text-anchor="middle" class="small">Move right</text>
+
+  <rect x="70" y="530" width="580" height="120" rx="8" class="ok"/>
+  <text x="360" y="555" text-anchor="middle" class="body">insert: selected child null → create Node(key)</text>
+  <text x="360" y="585" text-anchor="middle" class="body">find: equal → true; null reached → false</text>
+  <text x="360" y="615" text-anchor="middle" class="small">Duplicate key: insert stops without incrementing m_size</text>
+
+  <rect x="700" y="380" width="660" height="300" rx="12" class="panel"/>
+  <rect x="700" y="380" width="660" height="45" rx="12" class="header"/>
+  <text x="1030" y="410" text-anchor="middle" class="heading" fill="white">erase(key)</text>
+
+  <rect x="730" y="445" width="180" height="55" rx="8" class="decision"/>
+  <text x="820" y="467" text-anchor="middle" class="body">Search for key</text>
+  <text x="820" y="487" text-anchor="middle" class="small">Track parent</text>
+  <path d="M910 472 L950 472" class="arrow"/>
+  <rect x="950" y="445" width="180" height="55" rx="8" class="decision"/>
+  <text x="1040" y="467" text-anchor="middle" class="body">Key absent?</text>
+  <text x="1040" y="487" text-anchor="middle" class="small">Return unchanged</text>
+  <path d="M1130 472 L1170 472" class="arrow"/>
+  <rect x="1170" y="445" width="160" height="55" rx="8" class="ok"/>
+  <text x="1250" y="467" text-anchor="middle" class="body">Found</text>
+  <text x="1250" y="487" text-anchor="middle" class="small">Delete cases below</text>
+
+  <rect x="730" y="530" width="600" height="120" rx="8" class="cell"/>
+  <text x="1030" y="555" text-anchor="middle" class="body">Leaf: parent link becomes null</text>
+  <text x="1030" y="585" text-anchor="middle" class="body">One child: child replaces node</text>
+  <text x="1030" y="615" text-anchor="middle" class="body">Two children: copy inorder successor, delete successor</text>
+  <text x="1030" y="640" text-anchor="middle" class="small">Root deletion updates m_root; successful delete decrements m_size</text>
+
+  <rect x="40" y="700" width="1320" height="300" rx="12" class="panel"/>
+  <rect x="40" y="700" width="1320" height="45" rx="12" class="header"/>
+  <text x="700" y="730" text-anchor="middle" class="heading" fill="white">print / size / main menu</text>
+
+  <rect x="70" y="765" width="370" height="190" rx="8" class="ok"/>
+  <text x="255" y="790" text-anchor="middle" class="heading">print()</text>
+  <text x="255" y="825" text-anchor="middle" class="body">print_tree(root)</text>
+  <text x="255" y="855" text-anchor="middle" class="body">left → current → right</text>
+  <text x="255" y="885" text-anchor="middle" class="small">Inorder traversal</text>
+  <text x="255" y="915" text-anchor="middle" class="small">BST values print in ascending order</text>
+
+  <rect x="515" y="765" width="370" height="190" rx="8" class="cell"/>
+  <text x="700" y="790" text-anchor="middle" class="heading">size()</text>
+  <text x="700" y="825" text-anchor="middle" class="body">return m_size</text>
+  <text x="700" y="855" text-anchor="middle" class="small">Constructor: 1</text>
+  <text x="700" y="885" text-anchor="middle" class="small">Successful insert: ++m_size</text>
+  <text x="700" y="915" text-anchor="middle" class="small">Successful erase: --m_size</text>
+
+  <rect x="960" y="765" width="370" height="190" rx="8" class="decision"/>
+  <text x="1145" y="790" text-anchor="middle" class="heading">main menu</text>
+  <text x="1145" y="825" text-anchor="middle" class="body">root → create tree</text>
+  <text x="1145" y="855" text-anchor="middle" class="body">insert / find / erase</text>
+  <text x="1145" y="885" text-anchor="middle" class="body">print / show size</text>
+  <text x="1145" y="915" text-anchor="middle" class="small">0 exits the program</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560">
+  <rect width="900" height="560" fill="#ffffff"/>
+  <style>
+    .title { font: bold 28px sans-serif; fill: #172033; }
+    .label { font: bold 16px sans-serif; fill: #172033; }
+    .text { font: 15px sans-serif; fill: #172033; }
+    .small { font: 13px sans-serif; fill: #344054; }
+    .cell { fill: #eef4ff; stroke: #4f46e5; stroke-width: 2; }
+  </style>
+
+  <text x="450" y="42" text-anchor="middle" class="title">Linear Queue Operations</text>
+
+  <g>
+    <rect x="80" y="110" width="110" height="70" rx="8" class="cell"/>
+    <rect x="190" y="110" width="110" height="70" rx="8" class="cell"/>
+    <rect x="300" y="110" width="110" height="70" rx="8" class="cell"/>
+    <rect x="410" y="110" width="110" height="70" rx="8" class="cell"/>
+    <rect x="520" y="110" width="110" height="70" rx="8" class="cell"/>
+
+    <text x="135" y="151" text-anchor="middle" class="label">10</text>
+    <text x="245" y="151" text-anchor="middle" class="label">20</text>
+    <text x="355" y="151" text-anchor="middle" class="label">30</text>
+    <text x="465" y="151" text-anchor="middle" class="label"> </text>
+    <text x="575" y="151" text-anchor="middle" class="label"> </text>
+
+    <text x="135" y="205" text-anchor="middle" class="small">index 0</text>
+    <text x="245" y="205" text-anchor="middle" class="small">index 1</text>
+    <text x="355" y="205" text-anchor="middle" class="small">index 2</text>
+    <text x="465" y="205" text-anchor="middle" class="small">index 3</text>
+    <text x="575" y="205" text-anchor="middle" class="small">index 4</text>
+
+    <text x="135" y="235" text-anchor="middle" class="label">front=0</text>
+    <text x="355" y="235" text-anchor="middle" class="label">rear=2</text>
+  </g>
+
+  <g>
+    <rect x="80" y="280" width="740" height="230" rx="12" fill="#f8fafc" stroke="#94a3b8"/>
+    <text x="105" y="315" class="label">Operations</text>
+    <text x="105" y="350" class="text">enqueue(item): check full → rear++ → arr[rear] = item → count++</text>
+    <text x="105" y="385" class="text">dequeue(): check empty → value = arr[front] → count-- → if empty reset; else front++</text>
+    <text x="105" y="420" class="text">peek(): if not empty, return arr[front] without changing the queue</text>
+    <text x="105" y="455" class="text">isEmpty(): count == 0    isFull(): rear == capacity - 1</text>
+    <text x="105" y="490" class="text">print(): for i = front..rear, print arr[i]</text>
+  </g>
+</svg>

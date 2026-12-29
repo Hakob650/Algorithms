@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1050" viewBox="0 0 1400 1050">
+  <defs>
+    <style>
+      text{font-family:Arial,sans-serif;fill:#183153}
+      .title{font-size:32px;font-weight:bold}
+      .heading{font-size:20px;font-weight:bold}
+      .body{font-size:16px}
+      .small{font-size:13px;fill:#526578}
+      .panel{fill:#ffffff;stroke:#9eacc2;stroke-width:2}
+      .header{fill:#315a96}
+      .cell{fill:#edf3fb;stroke:#7891b7;stroke-width:1.5}
+      .decision{fill:#fff3d6;stroke:#c89532;stroke-width:1.5}
+      .ok{fill:#eaf7ef;stroke:#65a879;stroke-width:1.5}
+      .danger{fill:#fdecef;stroke:#cf6678;stroke-width:1.5}
+      .arrow{stroke:#526578;stroke-width:2;fill:none;marker-end:url(#arrow)}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#526578"/>
+    </marker>
+  </defs>
+
+  <rect width="1400" height="1050" fill="#f5f7fb"/>
+  <text x="700" y="48" text-anchor="middle" class="title">Hash Table — Buckets and Collision Flow</text>
+  <text x="700" y="78" text-anchor="middle" class="small">hashFunction(x) = x % BUCKET; each bucket stores a vector of keys</text>
+
+  <rect x="40" y="110" width="1320" height="230" rx="12" class="panel"/>
+  <rect x="40" y="110" width="1320" height="45" rx="12" class="header"/>
+  <text x="700" y="140" text-anchor="middle" class="heading" fill="white">Hashing with BUCKET = 7</text>
+
+  <rect x="70" y="175" width="170" height="55" rx="8" class="ok"/>
+  <text x="155" y="197" text-anchor="middle" class="body">Key 15</text>
+  <text x="155" y="217" text-anchor="middle" class="small">15 % 7 = 1</text>
+  <path d="M240 202 L300 202" class="arrow"/>
+  <rect x="300" y="175" width="170" height="55" rx="8" class="cell"/>
+  <text x="385" y="197" text-anchor="middle" class="body">Bucket 1</text>
+  <text x="385" y="217" text-anchor="middle" class="small">table[1]</text>
+  <path d="M470 202 L530 202" class="arrow"/>
+  <rect x="530" y="175" width="210" height="55" rx="8" class="ok"/>
+  <text x="635" y="197" text-anchor="middle" class="body">Vector [15]</text>
+  <text x="635" y="217" text-anchor="middle" class="small">append key</text>
+
+  <rect x="70" y="255" width="170" height="55" rx="8" class="ok"/>
+  <text x="155" y="277" text-anchor="middle" class="body">Key 8</text>
+  <text x="155" y="297" text-anchor="middle" class="small">8 % 7 = 1</text>
+  <path d="M240 282 L300 282" class="arrow"/>
+  <rect x="300" y="255" width="170" height="55" rx="8" class="decision"/>
+  <text x="385" y="277" text-anchor="middle" class="body">Collision</text>
+  <text x="385" y="297" text-anchor="middle" class="small">same bucket</text>
+  <path d="M470 282 L530 282" class="arrow"/>
+  <rect x="530" y="255" width="210" height="55" rx="8" class="ok"/>
+  <text x="635" y="277" text-anchor="middle" class="body">Vector [15, 8]</text>
+  <text x="635" y="297" text-anchor="middle" class="small">append collision key</text>
+
+  <rect x="790" y="175" width="530" height="135" rx="8" class="danger"/>
+  <text x="1055" y="205" text-anchor="middle" class="body">Current limitations</text>
+  <text x="1055" y="235" text-anchor="middle" class="small">Negative remainder: add BUCKET to normalize</text>
+  <text x="1055" y="265" text-anchor="middle" class="small">BUCKET &lt; 1: constructor throws invalid_argument</text>
+  <text x="1055" y="295" text-anchor="middle" class="small">Duplicate key: insertItem returns false</text>
+
+  <rect x="40" y="380" width="640" height="300" rx="12" class="panel"/>
+  <rect x="40" y="380" width="640" height="45" rx="12" class="header"/>
+  <text x="360" y="410" text-anchor="middle" class="heading" fill="white">insertItem(key)</text>
+
+  <rect x="70" y="445" width="170" height="55" rx="8" class="ok"/>
+  <text x="155" y="467" text-anchor="middle" class="body">key</text>
+  <text x="155" y="487" text-anchor="middle" class="small">integer input</text>
+  <path d="M240 472 L280 472" class="arrow"/>
+  <rect x="280" y="445" width="180" height="55" rx="8" class="decision"/>
+  <text x="370" y="467" text-anchor="middle" class="body">hashFunction</text>
+  <text x="370" y="487" text-anchor="middle" class="small">index = key % BUCKET</text>
+  <path d="M460 472 L500 472" class="arrow"/>
+  <rect x="500" y="445" width="150" height="55" rx="8" class="ok"/>
+  <text x="575" y="467" text-anchor="middle" class="body">table[index]</text>
+  <text x="575" y="487" text-anchor="middle" class="small">contains? push_back</text>
+
+  <rect x="70" y="530" width="580" height="120" rx="8" class="cell"/>
+  <text x="360" y="555" text-anchor="middle" class="body">15 → bucket 1</text>
+  <text x="360" y="585" text-anchor="middle" class="body">11 → bucket 4</text>
+  <text x="360" y="615" text-anchor="middle" class="body">27 → bucket 6; 8 → bucket 1; 12 → bucket 5</text>
+
+  <rect x="700" y="380" width="660" height="300" rx="12" class="panel"/>
+  <rect x="700" y="380" width="660" height="45" rx="12" class="header"/>
+  <text x="1030" y="410" text-anchor="middle" class="heading" fill="white">deleteItem(key) / displayHash()</text>
+
+  <rect x="730" y="445" width="180" height="55" rx="8" class="decision"/>
+  <text x="820" y="467" text-anchor="middle" class="body">hash key</text>
+  <text x="820" y="487" text-anchor="middle" class="small">select bucket</text>
+  <path d="M910 472 L950 472" class="arrow"/>
+  <rect x="950" y="445" width="180" height="55" rx="8" class="decision"/>
+  <text x="1040" y="467" text-anchor="middle" class="body">std::find</text>
+  <text x="1040" y="487" text-anchor="middle" class="small">first match?</text>
+  <path d="M1130 472 L1170 472" class="arrow"/>
+  <rect x="1170" y="445" width="160" height="55" rx="8" class="ok"/>
+  <text x="1250" y="467" text-anchor="middle" class="body">erase(it)</text>
+  <text x="1250" y="487" text-anchor="middle" class="small">true/false result</text>
+
+  <rect x="730" y="530" width="600" height="120" rx="8" class="cell"/>
+  <text x="1030" y="555" text-anchor="middle" class="body">displayHash: for i=0..BUCKET-1</text>
+  <text x="1030" y="585" text-anchor="middle" class="body">print bucket number, then each key with "---&gt;"</text>
+  <text x="1030" y="615" text-anchor="middle" class="small">Empty bucket prints only its number</text>
+
+  <rect x="40" y="700" width="1320" height="300" rx="12" class="panel"/>
+  <rect x="40" y="700" width="1320" height="45" rx="12" class="header"/>
+  <text x="700" y="730" text-anchor="middle" class="heading" fill="white">Separate chaining table example</text>
+
+  <rect x="70" y="765" width="120" height="55" rx="8" class="ok"/>
+  <text x="130" y="800" text-anchor="middle" class="body">0</text>
+  <rect x="220" y="765" width="220" height="55" rx="8" class="ok"/>
+  <text x="330" y="800" text-anchor="middle" class="body">1 → 15 → 8</text>
+  <rect x="470" y="765" width="120" height="55" rx="8" class="ok"/>
+  <text x="530" y="800" text-anchor="middle" class="body">2</text>
+  <rect x="620" y="765" width="120" height="55" rx="8" class="ok"/>
+  <text x="680" y="800" text-anchor="middle" class="body">3</text>
+  <rect x="770" y="765" width="120" height="55" rx="8" class="ok"/>
+  <text x="830" y="800" text-anchor="middle" class="body">4 → 11</text>
+  <rect x="920" y="765" width="120" height="55" rx="8" class="ok"/>
+  <text x="980" y="800" text-anchor="middle" class="body">5 → 12</text>
+  <rect x="1070" y="765" width="120" height="55" rx="8" class="ok"/>
+  <text x="1130" y="800" text-anchor="middle" class="body">6 → 27</text>
+
+  <rect x="70" y="850" width="1120" height="105" rx="8" class="decision"/>
+  <text x="630" y="880" text-anchor="middle" class="body">Main example</text>
+  <text x="630" y="910" text-anchor="middle" class="small">Enter bucket count → insert/delete/search → display → exit</text>
+  <text x="630" y="940" text-anchor="middle" class="small">Duplicate insert and missing delete/search are reported</text>
+</svg>

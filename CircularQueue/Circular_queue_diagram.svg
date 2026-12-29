@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560">
+  <rect width="900" height="560" fill="#ffffff"/>
+  <style>
+    .title { font: bold 28px sans-serif; fill: #172033; }
+    .label { font: bold 16px sans-serif; fill: #172033; }
+    .text { font: 15px sans-serif; fill: #172033; }
+    .small { font: 13px sans-serif; fill: #344054; }
+    .cell { fill: #eef4ff; stroke: #4f46e5; stroke-width: 2; }
+  </style>
+
+  <text x="450" y="42" text-anchor="middle" class="title">Circular Queue Operations</text>
+
+  <g>
+    <rect x="80" y="110" width="100" height="70" rx="8" class="cell"/>
+    <rect x="180" y="110" width="100" height="70" rx="8" class="cell"/>
+    <rect x="280" y="110" width="100" height="70" rx="8" class="cell"/>
+    <rect x="380" y="110" width="100" height="70" rx="8" class="cell"/>
+    <rect x="480" y="110" width="100" height="70" rx="8" class="cell"/>
+    <text x="130" y="151" text-anchor="middle" class="label">10</text>
+    <text x="230" y="151" text-anchor="middle" class="label">20</text>
+    <text x="330" y="151" text-anchor="middle" class="label">30</text>
+    <text x="430" y="151" text-anchor="middle" class="label">40</text>
+    <text x="530" y="151" text-anchor="middle" class="label">50</text>
+    <text x="130" y="205" text-anchor="middle" class="small">index 0</text>
+    <text x="230" y="205" text-anchor="middle" class="small">index 1</text>
+    <text x="330" y="205" text-anchor="middle" class="small">index 2</text>
+    <text x="430" y="205" text-anchor="middle" class="small">index 3</text>
+    <text x="530" y="205" text-anchor="middle" class="small">index 4</text>
+
+    <text x="130" y="235" text-anchor="middle" class="label">front=0</text>
+    <text x="530" y="235" text-anchor="middle" class="label">rear=4</text>
+
+    <path d="M 530 98 C 620 60, 620 220, 530 188" fill="none" stroke="#16a34a" stroke-width="3"/>
+    <text x="650" y="135" class="text">Next enqueue wraps:</text>
+    <text x="650" y="158" class="text">rear=(4+1)%5=0</text>
+  </g>
+
+  <g>
+    <rect x="80" y="280" width="740" height="230" rx="12" fill="#f8fafc" stroke="#94a3b8"/>
+    <text x="105" y="315" class="label">Operations</text>
+
+    <text x="105" y="350" class="text">enqueue(item): check full → rear = (rear + 1) % capacity → arr[rear] = item → count++</text>
+    <text x="105" y="385" class="text">dequeue(): check empty → value = arr[front] → count-- → if empty reset; else front = (front + 1) % capacity</text>
+    <text x="105" y="420" class="text">peek(): if not empty, return arr[front] without changing the queue</text>
+    <text x="105" y="455" class="text">isFull(): count == capacity    isEmpty(): count == 0</text>
+    <text x="105" y="490" class="text">print(): for i = 0..count-1, print arr[(front + i) % capacity]</text>
+  </g>
+</svg>

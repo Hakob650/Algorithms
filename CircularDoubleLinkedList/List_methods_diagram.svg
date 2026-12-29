@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1050" viewBox="0 0 1400 1050">
+  <defs>
+    <style>
+      text{font-family:Arial,sans-serif;fill:#183153}.title{font-size:32px;font-weight:bold}.h{font-size:20px;font-weight:bold}.b{font-size:16px}.s{font-size:13px;fill:#526578}.panel{fill:white;stroke:#9eacc2;stroke-width:2}.head{fill:#315a96}.box{fill:#edf3fb;stroke:#7891b7;stroke-width:1.5}.decision{fill:#fff3d6;stroke:#c89532;stroke-width:1.5}.danger{fill:#fdecef;stroke:#cf6678;stroke-width:1.5}.ok{fill:#eaf7ef;stroke:#65a879;stroke-width:1.5}.a{stroke:#526578;stroke-width:2;fill:none;marker-end:url(#m)}
+    </style>
+    <marker id="m" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#526578"/></marker>
+  </defs>
+  <rect width="1400" height="1050" fill="#f5f7fb"/>
+  <text x="700" y="48" text-anchor="middle" class="title">Circular Doubly Linked List — Actual Method Flow</text>
+  <text x="700" y="78" text-anchor="middle" class="s">head's prev is tail and tail's next is head; no nullptr end in a nonempty circle</text>
+
+  <rect x="40" y="110" width="1320" height="210" rx="12" class="panel"/><rect x="40" y="110" width="1320" height="45" rx="12" class="head"/>
+  <text x="700" y="140" text-anchor="middle" class="h" fill="white">Circular doubly linked invariant</text>
+  <rect x="120" y="180" width="150" height="70" rx="8" fill="#315a96"/><text x="195" y="210" text-anchor="middle" class="b" fill="white">head [10]</text><text x="195" y="234" text-anchor="middle" class="s" fill="white">prev=tail</text>
+  <path d="M270 215 L440 215" class="a"/><rect x="440" y="180" width="150" height="70" rx="8" class="box"/><text x="515" y="221" text-anchor="middle" class="b">[20]</text>
+  <path d="M590 215 L760 215" class="a"/><rect x="760" y="180" width="150" height="70" rx="8" class="box"/><text x="835" y="210" text-anchor="middle" class="b">tail [30]</text><text x="835" y="234" text-anchor="middle" class="s">next=head</text>
+  <path d="M910 215 C1060 215 1100 215 1100 215 C1100 290 195 290 195 250" class="a"/>
+  <text x="1120" y="215" class="b">next/prev links close circle</text>
+
+  <rect x="40" y="340" width="640" height="300" rx="12" class="panel"/><rect x="40" y="340" width="640" height="45" rx="12" class="head"/>
+  <text x="360" y="370" text-anchor="middle" class="h" fill="white">Constructors / addElement</text>
+  <rect x="70" y="405" width="170" height="60" rx="8" class="ok"/><text x="155" y="430" text-anchor="middle" class="b">Default: head=nullptr</text><text x="155" y="452" text-anchor="middle" class="s">Int: one self-linked node</text>
+  <rect x="260" y="405" width="390" height="60" rx="8" class="box"/><text x="455" y="430" text-anchor="middle" class="b">addElement(node,value)</text><text x="455" y="452" text-anchor="middle" class="s">empty/null node creates a single self-linked node</text>
+  <rect x="70" y="485" width="580" height="65" rx="8" class="ok"/><text x="360" y="510" text-anchor="middle" class="b">Nonempty: insert after node</text><text x="360" y="535" text-anchor="middle" class="b">node→next=temp; temp→next=p; temp→prev=node; p→prev=temp</text>
+  <rect x="70" y="570" width="580" height="45" rx="8" class="danger"/><text x="360" y="598" text-anchor="middle" class="b">Destructor repeatedly calls deleteHead()</text>
+
+  <rect x="700" y="340" width="660" height="300" rx="12" class="panel"/><rect x="700" y="340" width="660" height="45" rx="12" class="head"/>
+  <text x="1030" y="370" text-anchor="middle" class="h" fill="white">deleteElement / deleteHead</text>
+  <rect x="730" y="405" width="600" height="65" rx="8" class="danger"/><text x="1030" y="430" text-anchor="middle" class="b">deleteElement(node)</text><text x="1030" y="453" text-anchor="middle" class="s">prev→next=next; next→prev=prev; update head if deleting head</text>
+  <rect x="730" y="490" width="600" height="65" rx="8" class="danger"/><text x="1030" y="515" text-anchor="middle" class="b">Single-node delete sets head=nullptr</text><text x="1030" y="538" text-anchor="middle" class="s">deleteHead otherwise advances head and repairs tail/head links</text>
+  <rect x="730" y="575" width="600" height="45" rx="8" class="box"/><text x="1030" y="602" text-anchor="middle" class="b">getHead() exposes head; getHead is const</text>
+
+  <rect x="40" y="660" width="1320" height="360" rx="12" class="panel"/><rect x="40" y="660" width="1320" height="45" rx="12" class="head"/>
+  <text x="700" y="690" text-anchor="middle" class="h" fill="white">print / printReversed / swap</text>
+  <rect x="70" y="725" width="280" height="85" rx="8" class="box"/><text x="210" y="750" text-anchor="middle" class="b">print</text><text x="210" y="780" text-anchor="middle" class="b">start at head</text><text x="210" y="801" text-anchor="middle" class="s">follow next with do/while until head</text>
+  <rect x="370" y="725" width="300" height="85" rx="8" class="box"/><text x="520" y="750" text-anchor="middle" class="b">printReversed(node)</text><text x="520" y="780" text-anchor="middle" class="b">start at supplied node</text><text x="520" y="801" text-anchor="middle" class="s">follow prev and stop back at node</text>
+  <rect x="690" y="725" width="640" height="85" rx="8" class="decision"/><text x="1010" y="750" text-anchor="middle" class="b">swap(node1,node2)</text><text x="1010" y="780" text-anchor="middle" class="b">null/same guard; adjacent and non-adjacent relinking</text><text x="1010" y="801" text-anchor="middle" class="s">updates head if node1 or node2 was head</text>
+  <rect x="70" y="835" width="1260" height="70" rx="8" class="ok"/><text x="700" y="865" text-anchor="middle" class="b">Example circle: 10 → 20 → 30 → back to 10</text><text x="700" y="892" text-anchor="middle" class="b">printReversed(10): 10 30 20 (the supplied node is printed first)</text>
+  <rect x="70" y="925" width="1260" height="65" rx="8" class="ok"/><text x="700" y="950" text-anchor="middle" class="b">Two-node swap has a dedicated self-linked adjacency branch</text><text x="700" y="975" text-anchor="middle" class="s">Other adjacency and non-adjacent cases repair prev and next around the circle</text>
+</svg>

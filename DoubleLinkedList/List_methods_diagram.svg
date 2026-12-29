@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1050" viewBox="0 0 1400 1050">
+  <defs>
+    <style>
+      text{font-family:Arial,sans-serif;fill:#183153}.title{font-size:32px;font-weight:bold}.h{font-size:20px;font-weight:bold}.b{font-size:16px}.s{font-size:13px;fill:#526578}.panel{fill:white;stroke:#9eacc2;stroke-width:2}.head{fill:#315a96}.box{fill:#edf3fb;stroke:#7891b7;stroke-width:1.5}.decision{fill:#fff3d6;stroke:#c89532;stroke-width:1.5}.danger{fill:#fdecef;stroke:#cf6678;stroke-width:1.5}.ok{fill:#eaf7ef;stroke:#65a879;stroke-width:1.5}.a{stroke:#526578;stroke-width:2;fill:none;marker-end:url(#m)}
+    </style>
+    <marker id="m" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#526578"/></marker>
+  </defs>
+  <rect width="1400" height="1050" fill="#f5f7fb"/>
+  <text x="700" y="48" text-anchor="middle" class="title">Doubly Linked List — Actual Method Flow</text>
+  <text x="700" y="78" text-anchor="middle" class="s">Each Node has prev and next; the linear tail's next is nullptr</text>
+
+  <rect x="40" y="110" width="1320" height="210" rx="12" class="panel"/><rect x="40" y="110" width="1320" height="45" rx="12" class="head"/>
+  <text x="700" y="140" text-anchor="middle" class="h" fill="white">Node links</text>
+  <rect x="170" y="180" width="150" height="75" rx="8" fill="#315a96"/><text x="245" y="210" text-anchor="middle" class="b" fill="white">head [10]</text><text x="245" y="235" text-anchor="middle" class="s" fill="white">prev=null</text>
+  <path d="M320 217 L470 217" class="a"/><rect x="470" y="180" width="150" height="75" rx="8" class="box"/><text x="545" y="210" text-anchor="middle" class="b">[20]</text><text x="545" y="235" text-anchor="middle" class="s">prev↔next</text>
+  <path d="M620 217 L770 217" class="a"/><rect x="770" y="180" width="150" height="75" rx="8" class="box"/><text x="845" y="210" text-anchor="middle" class="b">[30]</text><text x="845" y="235" text-anchor="middle" class="s">next=null</text>
+  <text x="970" y="220" class="b">Forward: next; reverse: prev</text>
+
+  <rect x="40" y="340" width="640" height="300" rx="12" class="panel"/><rect x="40" y="340" width="640" height="45" rx="12" class="head"/>
+  <text x="360" y="370" text-anchor="middle" class="h" fill="white">Constructors / addElement</text>
+  <rect x="70" y="405" width="170" height="60" rx="8" class="ok"/><text x="155" y="430" text-anchor="middle" class="b">Default: head=nullptr</text><text x="155" y="452" text-anchor="middle" class="s">Int: allocated head, both null</text>
+  <rect x="260" y="405" width="390" height="60" rx="8" class="box"/><text x="455" y="430" text-anchor="middle" class="b">addElement(node,value)</text><text x="455" y="452" text-anchor="middle" class="s">node null inserts at head; otherwise inserts after node</text>
+  <rect x="70" y="485" width="580" height="65" rx="8" class="ok"/><text x="360" y="510" text-anchor="middle" class="b">Link both sides</text><text x="360" y="535" text-anchor="middle" class="b">temp→prev=node; temp→next=node→next; update neighbors</text>
+  <rect x="70" y="570" width="580" height="45" rx="8" class="danger"/><text x="360" y="598" text-anchor="middle" class="b">Destructor repeatedly calls deleteHead()</text>
+
+  <rect x="700" y="340" width="660" height="300" rx="12" class="panel"/><rect x="700" y="340" width="660" height="45" rx="12" class="head"/>
+  <text x="1030" y="370" text-anchor="middle" class="h" fill="white">deleteElement / deleteHead</text>
+  <rect x="730" y="405" width="600" height="65" rx="8" class="danger"/><text x="1030" y="430" text-anchor="middle" class="b">deleteElement(node)</text><text x="1030" y="453" text-anchor="middle" class="s">previous→next=next; next→prev=previous; delete; return previous</text>
+  <rect x="730" y="490" width="600" height="65" rx="8" class="danger"/><text x="1030" y="515" text-anchor="middle" class="b">If node was head, head=next</text><text x="1030" y="538" text-anchor="middle" class="s">deleteHead saves head→next, deletes head, clears new head prev</text>
+  <rect x="730" y="575" width="600" height="45" rx="8" class="box"/><text x="1030" y="602" text-anchor="middle" class="b">getHead() exposes head; getHead const</text>
+
+  <rect x="40" y="660" width="1320" height="360" rx="12" class="panel"/><rect x="40" y="660" width="1320" height="45" rx="12" class="head"/>
+  <text x="700" y="690" text-anchor="middle" class="h" fill="white">print / printReversed / swap</text>
+  <rect x="70" y="725" width="280" height="85" rx="8" class="box"/><text x="210" y="750" text-anchor="middle" class="b">print</text><text x="210" y="780" text-anchor="middle" class="b">head→...→tail</text><text x="210" y="801" text-anchor="middle" class="s">follow next until nullptr</text>
+  <rect x="370" y="725" width="300" height="85" rx="8" class="box"/><text x="520" y="750" text-anchor="middle" class="b">printReversed(node)</text><text x="520" y="780" text-anchor="middle" class="b">first advance to tail</text><text x="520" y="801" text-anchor="middle" class="s">then follow prev to head</text>
+  <rect x="690" y="725" width="640" height="85" rx="8" class="decision"/><text x="1010" y="750" text-anchor="middle" class="b">swap(node1,node2)</text><text x="1010" y="780" text-anchor="middle" class="b">null/same guard; adjacent and non-adjacent branches</text><text x="1010" y="801" text-anchor="middle" class="s">relink prev/next and update head when either node was head</text>
+  <rect x="70" y="835" width="1260" height="70" rx="8" class="ok"/><text x="700" y="865" text-anchor="middle" class="b">Example: head=[10] ↔ [20] ↔ [30] → nullptr</text><text x="700" y="892" text-anchor="middle" class="b">printReversed(head): 30 20 10</text>
+  <rect x="70" y="925" width="1260" height="65" rx="8" class="ok"/><text x="700" y="950" text-anchor="middle" class="b">swap(head, third): [30] ↔ [20] ↔ [10] → nullptr</text><text x="700" y="975" text-anchor="middle" class="s">The implementation relinks node pointers, not field values</text>
+</svg>

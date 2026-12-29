@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1050" viewBox="0 0 1400 1050">
+  <defs>
+    <style>
+      text{font-family:Arial,sans-serif;fill:#183153}.title{font-size:32px;font-weight:bold}.h{font-size:20px;font-weight:bold}.b{font-size:16px}.s{font-size:13px;fill:#526578}.panel{fill:white;stroke:#9eacc2;stroke-width:2}.head{fill:#315a96}.box{fill:#edf3fb;stroke:#7891b7;stroke-width:1.5}.decision{fill:#fff3d6;stroke:#c89532;stroke-width:1.5}.danger{fill:#fdecef;stroke:#cf6678;stroke-width:1.5}.ok{fill:#eaf7ef;stroke:#65a879;stroke-width:1.5}.arrow{stroke:#526578;stroke-width:2;fill:none;marker-end:url(#a)}
+    </style>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#526578"/></marker>
+  </defs>
+  <rect width="1400" height="1050" fill="#f5f7fb"/>
+  <text x="700" y="48" text-anchor="middle" class="title">Singly Linked List — Actual Method Flow</text>
+  <text x="700" y="78" text-anchor="middle" class="s">Nodes contain field and ptr; head is the only entry point</text>
+
+  <rect x="40" y="110" width="320" height="220" rx="12" class="panel"/><rect x="40" y="110" width="320" height="45" rx="12" class="head"/>
+  <text x="200" y="140" text-anchor="middle" class="h" fill="white">Construction / destruction</text>
+  <rect x="70" y="175" width="260" height="55" rx="8" class="ok"/><text x="200" y="198" text-anchor="middle" class="b">Constructor: head = nullptr</text><text x="200" y="218" text-anchor="middle" class="s">Empty linear list</text>
+  <rect x="70" y="250" width="260" height="55" rx="8" class="danger"/><text x="200" y="273" text-anchor="middle" class="b">Destructor: deleteHead() until empty</text><text x="200" y="293" text-anchor="middle" class="s">deleteHead updates head</text>
+
+  <rect x="380" y="110" width="980" height="220" rx="12" class="panel"/><rect x="380" y="110" width="980" height="45" rx="12" class="head"/>
+  <text x="870" y="140" text-anchor="middle" class="h" fill="white">add(node, value)</text>
+  <rect x="410" y="175" width="180" height="55" rx="8" class="box"/><text x="500" y="208" text-anchor="middle" class="b">Allocate temp</text>
+  <path d="M590 202 L630 202" class="arrow"/><rect x="630" y="175" width="190" height="55" rx="8" class="decision"/><text x="725" y="198" text-anchor="middle" class="b">node == nullptr?</text><text x="725" y="218" text-anchor="middle" class="s">Insert at head</text>
+  <path d="M820 202 L860 202" class="arrow"/><rect x="860" y="175" width="220" height="55" rx="8" class="ok"/><text x="970" y="198" text-anchor="middle" class="b">temp→ptr=head; head=temp</text>
+  <path d="M725 230 L725 260" class="arrow"/><rect x="630" y="260" width="190" height="55" rx="8" class="decision"/><text x="725" y="283" text-anchor="middle" class="b">No: insert after node</text><text x="725" y="303" text-anchor="middle" class="s">temp→ptr=node→ptr</text>
+  <path d="M630 287 L590 287" class="arrow"/><rect x="410" y="260" width="180" height="55" rx="8" class="ok"/><text x="500" y="283" text-anchor="middle" class="b">node→ptr=temp</text><text x="500" y="303" text-anchor="middle" class="s">return temp</text>
+
+  <rect x="40" y="350" width="640" height="300" rx="12" class="panel"/><rect x="40" y="350" width="640" height="45" rx="12" class="head"/>
+  <text x="360" y="380" text-anchor="middle" class="h" fill="white">deleteNode(node)</text>
+  <rect x="70" y="415" width="170" height="55" rx="8" class="decision"/><text x="155" y="438" text-anchor="middle" class="b">Search head→ptr</text><text x="155" y="458" text-anchor="middle" class="s">Track previous</text>
+  <path d="M240 442 L280 442" class="arrow"/><rect x="280" y="415" width="170" height="55" rx="8" class="decision"/><text x="365" y="438" text-anchor="middle" class="b">Node found?</text><text x="365" y="458" text-anchor="middle" class="s">Foreign node: unchanged</text>
+  <path d="M450 442 L490 442" class="arrow"/><rect x="490" y="415" width="160" height="55" rx="8" class="ok"/><text x="570" y="438" text-anchor="middle" class="b">Head or middle</text><text x="570" y="458" text-anchor="middle" class="s">Relink predecessor/successor</text>
+  <rect x="70" y="495" width="580" height="55" rx="8" class="danger"/><text x="360" y="518" text-anchor="middle" class="b">delete node; return previous (nullptr when deleting head)</text>
+  <rect x="70" y="570" width="580" height="55" rx="8" class="box"/><text x="360" y="593" text-anchor="middle" class="b">deleteHead(): save head→ptr, delete head, set head=newHead</text>
+
+  <rect x="700" y="350" width="660" height="300" rx="12" class="panel"/><rect x="700" y="350" width="660" height="45" rx="12" class="head"/>
+  <text x="1030" y="380" text-anchor="middle" class="h" fill="white">print() / swap()</text>
+  <rect x="730" y="415" width="280" height="55" rx="8" class="box"/><text x="870" y="438" text-anchor="middle" class="b">print: temp=head</text><text x="870" y="458" text-anchor="middle" class="s">print while temp != nullptr; temp=temp→ptr</text>
+  <rect x="1030" y="415" width="300" height="55" rx="8" class="ok"/><text x="1180" y="438" text-anchor="middle" class="b">getHead(): return head</text>
+  <rect x="730" y="495" width="600" height="130" rx="8" class="decision"/><text x="1030" y="520" text-anchor="middle" class="b">swap guards null/same/foreign nodes</text>
+  <text x="1030" y="550" text-anchor="middle" class="b">Adjacent: relink predecessor and swap the two ptr links</text>
+  <text x="1030" y="580" text-anchor="middle" class="b">Non-adjacent: reconnect both predecessors and saved successors</text>
+  <text x="1030" y="610" text-anchor="middle" class="s">Update head if node1 or node2 was head; return head</text>
+
+  <rect x="40" y="670" width="1320" height="330" rx="12" class="panel"/><rect x="40" y="670" width="1320" height="45" rx="12" class="head"/>
+  <text x="700" y="700" text-anchor="middle" class="h" fill="white">Pointer example</text>
+  <rect x="80" y="750" width="110" height="70" rx="8" fill="#315a96"/><text x="135" y="780" text-anchor="middle" class="b" fill="white">head</text><text x="135" y="804" text-anchor="middle" class="b" fill="white">[10]</text>
+  <path d="M190 785 L290 785" class="arrow"/><rect x="290" y="750" width="110" height="70" rx="8" class="box"/><text x="345" y="792" text-anchor="middle" class="b">[20]</text>
+  <path d="M400 785 L500 785" class="arrow"/><rect x="500" y="750" width="110" height="70" rx="8" class="box"/><text x="555" y="792" text-anchor="middle" class="b">[30]</text>
+  <path d="M610 785 L710 785" class="arrow"/><text x="785" y="792" class="b">nullptr</text>
+  <text x="80" y="870" class="b">add(nullptr, 5): [5]→[10]→[20]→[30]→nullptr</text>
+  <text x="80" y="905" class="b">deleteHead(): [10]→[20]→[30]→nullptr</text>
+  <text x="80" y="940" class="b">swap([10],[30]): [30]→[20]→[10]→nullptr</text>
+</svg>
